@@ -48,7 +48,16 @@ carousels.forEach((carousel) => {
 
       const media = document.createElement("div");
       media.className = "carousel-media";
-      media.style.setProperty("--slide-bg", `url("${img.src}")`);
+      // Wait for the photo, or the backdrop would defeat loading="lazy".
+      const setBackdrop = () =>
+        media.style.setProperty("--slide-bg", `url("${img.src}")`);
+
+      if (img.complete && img.naturalWidth) {
+        setBackdrop();
+      } else {
+        img.addEventListener("load", setBackdrop, { once: true });
+      }
+
       img.replaceWith(media);
       media.append(img);
     });
@@ -99,6 +108,9 @@ carousels.forEach((carousel) => {
     carouselSlides.length > 1;
 
   if (shouldAutoplay) {
+    // Only announce slide changes the visitor made, not autoplay ticks.
+    carouselCounter?.setAttribute("aria-live", "off");
+
     let intervalId = setInterval(() => {
       showSlide(activeIndex + 1);
     }, 5000);
@@ -118,12 +130,14 @@ carousels.forEach((carousel) => {
           intervalId = null;
           pauseButton.textContent = "▶";
           pauseButton.setAttribute("aria-label", "Play slideshow");
+          carouselCounter?.setAttribute("aria-live", "polite");
         } else {
           intervalId = setInterval(() => {
             showSlide(activeIndex + 1);
           }, 5000);
           pauseButton.textContent = "⏸";
           pauseButton.setAttribute("aria-label", "Pause slideshow");
+          carouselCounter?.setAttribute("aria-live", "off");
         }
       });
 

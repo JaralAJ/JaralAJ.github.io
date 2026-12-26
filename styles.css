@@ -438,17 +438,20 @@ h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  margin: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   padding-bottom: 10px;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
 }
 
 .carousel-slide.is-active {
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
 }
 
 .carousel-slide img {
@@ -902,12 +905,29 @@ h3 {
 
   .about-layout,
   .card-grid,
+  .detail-grid,
   .skills-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 560px) {
+  /* Dots get their own row so the buttons fit on narrow phones. */
+  .carousel-controls {
+    flex-wrap: wrap;
+  }
+
+  .carousel-dots {
+    flex-basis: 100%;
+    justify-content: center;
+    order: -1;
+  }
+
+  /* Space for when the hero buttons stack. */
+  .detail-hero .button {
+    margin-bottom: 10px;
+  }
+
   .hero-panel {
     grid-template-columns: 1fr;
   }

@@ -16,6 +16,16 @@
     <header class="site-header">
       <nav class="nav">
         <a class="logo" href="index.html#home">Jaral Arroyo-Jefferson</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <div class="nav-links">
           <a href="index.html#about">About</a>
           <a href="index.html#projects">Research &amp; Internships</a>
@@ -72,9 +82,10 @@
                 machine learning algorithms.
               </li>
               <li>
-                Trained and deployed an XGBoost classification model utilizing
-                Google Colab, achieving 100% predictive accuracy in identifying
-                star types ranging from Brown Dwarfs to Hypergiants.
+                Trained an XGBoost classification model in Google Colab to
+                identify six star types ranging from Brown Dwarfs to
+                Hypergiants, averaging about 98% accuracy in repeated 5-fold
+                cross-validation on a 240-star dataset.
               </li>
               <li>
                 Designed interactive exploratory data visualizations in Tableau
@@ -103,18 +114,18 @@
           >
             <div class="carousel-track">
               <figure class="carousel-slide is-active">
-                <img
+                <img loading="lazy"
                   src="assets/temperature_vs_avg_mv.png"
-                  alt="Temperature vs Average Absolute Magnitude"
+                  alt="Temperature vs absolute magnitude scatter plot colored by star type"
                 />
                 <figcaption>
-                  Temperature vs Average Absolute Magnitude
+                  Temperature vs Absolute Magnitude by Star Type
                 </figcaption>
               </figure>
 
               <!-- Add more slides here -->
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/Star_Color_Av_Abs_MV.png"
                   alt="Star Color Average Absolute Magnitude"
                 />
@@ -122,7 +133,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/distribution of MP star type stringes.png"
                   alt="Distribution of Star Types"
                 />
@@ -130,7 +141,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/distribution of spectral class.png"
                   alt="Distribution of Spectral Class"
                 />
@@ -138,7 +149,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/Abs Mag vs Temp.png"
                   alt="Scatter plot of absolute magnitude versus temperature"
                 />
@@ -146,7 +157,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/luminosity of classes.png"
                   alt="Temperature vs luminosity scatter plot colored by star color"
                 />
@@ -154,7 +165,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="assets/Luminosity vs avg mv.png"
                   alt="Luminosity vs absolute magnitude scatter plot colored by star type"
                 />
